@@ -1,0 +1,217 @@
+# Journal de Desenvolvimento - Bom Samaritano
+
+## Projeto: Sistema de Relatórios para IASD Movimento de Reforma
+## Tecnologia: React + TypeScript + Supabase + Tailwind CSS + shadcn/ui
+
+---
+
+## Histórico de Transcripts
+
+| Data | Arquivo | Descrição |
+|------|---------|-----------|
+| 04/12/2025 | sprint4-sistema-relatorios-aprimorado.txt | Sprint 4 - Sistema de visualização e dashboard |
+| 04/12/2025 | sprint4-correcao-queries-relatorios.txt | Correção de erros PGRST200 nas queries |
+| 04/12/2025 | sprint4-missoes-perfil.txt | Sistema de Missões e Melhorias no Perfil |
+| 04/12/2025 | sprint4-voluntarios-sistema-completo.txt | Sistema completo de voluntários integrado com missões |
+| 04/12/2025 | sprint4-missoes-visualizacao-edicao-voluntarios.txt | Visualização/edição missões e vinculação voluntários |
+| 04/12/2025 | sprint4-finalizacao-home-dashboard.txt | Finalização Home, Dashboard missões, relatório missão |
+| 04/12/2025 | sprint4-noticias-eventos-paginas-publicas.txt | Páginas públicas de notícias e eventos |
+| 04/12/2025 | sprint4-ui-fixes-intranet-analysis-prep.txt | Correções UI, análise sistema intranet, prep commit GitHub |
+
+---
+
+## Resumo das Sprints
+
+### Sprint 1 ✅ (Concluída)
+- Paleta de cores Assistência Social
+- Landing page com CMS
+- Sistema de autenticação
+- Dashboard básico
+- Página 404
+
+### Sprint 2 ✅ (Concluída)
+- Sistema de permissões completo
+- RLS (Row Level Security) Supabase
+- 6 roles com hierarquia
+- Gerenciamento de usuários
+- Dashboard administrativo
+
+### Sprint 3 ✅ (Concluída)
+- 7 tabelas CMS implementadas
+- Políticas RLS para todas as tabelas
+- 6 páginas de administração CMS
+- Index.tsx reescrito (~650 linhas)
+- Rotas /admin/cms/* configuradas
+
+### Sprint 4 ✅ (Concluída - 100%)
+- Sistema de visualização de relatórios ✅
+- Dashboard de consolidação com gráficos ✅
+- Filtros por período, status e igreja ✅
+- Páginas de detalhes (estatístico e financeiro) ✅
+- Menu de navegação atualizado ✅
+- Sistema de status implementado ✅
+- Sistema de Missões ✅
+- Melhorias no Perfil ✅
+- Sistema de Voluntários ✅
+- Página de visualização de missão ✅
+- Página de edição de missão ✅
+- Vinculação de voluntários a missões ✅
+- Relatório de missão (MissionReportForm) ✅
+- Dashboard de missões no painel principal ✅
+- Home atualizada com cadastro voluntário ✅
+- Coluna end_date na tabela missions ✅
+- **Páginas públicas de notícias ✅ (NOVO)**
+- **Páginas públicas de eventos ✅ (NOVO)**
+- **3 notícias de exemplo cadastradas ✅ (NOVO)**
+- **Seção de notícias na Home ✅ (NOVO)**
+
+---
+
+## Páginas Públicas Implementadas (04/12/2025)
+
+### Notícias
+- `/noticias` - Lista de todas as notícias com filtros por categoria e busca
+- `/noticias/:slug` - Página individual da notícia com:
+  - Hero com título, data, visualizações
+  - Conteúdo completo
+  - Compartilhamento (Facebook, Twitter, LinkedIn, Copiar link)
+  - Notícias relacionadas na sidebar
+  - CTA para voluntariado
+
+### Eventos
+- `/eventos` - Lista de todos os eventos com filtros por tipo e busca
+- `/eventos/:slug` - Página individual do evento com:
+  - Hero com título, badges de tipo/status
+  - Data, horário, local
+  - Conteúdo completo
+  - Eventos relacionados na sidebar
+  - CTA de inscrição/voluntariado
+
+### Notícias de Exemplo Cadastradas
+1. **"Missão Amazônia 2024 atendeu mais de 2.000 famílias"** - Categoria: missoes
+2. **"Campanha do Agasalho arrecadou mais de 5.000 peças"** - Categoria: campanhas
+3. **"Sistema Bom Samaritano completa 1 ano de operação"** - Categoria: institucional
+
+### Home Page Atualizada
+- Seção de notícias com 3 cards das últimas notícias
+- Cards clicáveis que levam para página individual
+- Badge de categoria colorido
+- Contador de visualizações
+- Botão "Ver todas as notícias"
+- Link "Notícias" no menu de navegação
+
+---
+
+## Sistema de Voluntários (Completo)
+
+**Banco de Dados - 5 tabelas:**
+- `education_levels` - 10 níveis de formação
+- `religions` - 37 religiões cadastradas
+- `volunteers` - Cadastro completo (80+ campos)
+- `mission_volunteers` - Vínculo voluntários-missões
+- Tabela `missions` atualizada
+
+**48 profissões cadastradas**
+
+---
+
+## Sistema de Missões (Completo)
+
+**Banco de Dados:**
+- `professions` - Profissões
+- `mission_professionals` - Profissionais voluntários
+- `missions` - Cadastro de missões (com end_date)
+- `mission_reports` - Relatórios de missões
+- `mission_attendances` - Atendimentos por profissão
+- `mission_volunteers` - Voluntários vinculados
+
+---
+
+## Dados do Projeto
+
+**Supabase Project ID:** vkgnolmkxkbtjxfmgyaz
+**Admin User:** johnasdmr@gmail.com (admin_master)
+**Estrutura Hierárquica:**
+- 1 União
+- 5 Associações
+- 103 Igrejas
+
+---
+
+## Estrutura de Páginas Atual
+
+### Páginas Públicas
+- `/` - Landing Page (com seções voluntário, notícias, eventos)
+- `/auth` - Login/Cadastro
+- `/cadastro-voluntario` - Cadastro público de voluntários
+- `/noticias` - Lista de notícias (NOVO)
+- `/noticias/:slug` - Detalhes da notícia (NOVO)
+- `/eventos` - Lista de eventos (NOVO)
+- `/eventos/:slug` - Detalhes do evento (NOVO)
+
+### Páginas Protegidas
+- `/dashboard` - Dashboard (com cards missões/voluntários)
+- `/perfil` - Meu Perfil
+- `/relatorio-estatistico` - Formulário estatístico
+- `/relatorio-financeiro` - Formulário financeiro
+- `/relatorios` - Lista de relatórios
+- `/relatorios/dashboard` - Dashboard consolidado
+- `/relatorios/estatistico/:id` - Ver relatório estatístico
+- `/relatorios/financeiro/:id` - Ver relatório financeiro
+- `/missoes` - Lista de missões
+- `/missoes/nova` - Nova missão
+- `/missoes/profissionais` - Profissionais voluntários
+- `/missoes/:id` - Visualização da missão
+- `/missoes/:id/editar` - Edição da missão
+- `/missoes/:id/relatorio` - Relatório da missão
+- `/voluntarios` - Gerenciamento de voluntários
+
+### Páginas Administrativas
+- `/admin/usuarios` - Gerenciar usuários
+- `/admin/cms` - Dashboard CMS
+- `/admin/cms/banners` - Gerenciar banners
+- `/admin/cms/noticias` - Gerenciar notícias
+- `/admin/cms/eventos` - Gerenciar eventos
+- `/admin/cms/estatisticas` - Gerenciar estatísticas
+- `/admin/cms/configuracoes` - Configurações
+
+---
+
+## Views SQL Disponíveis
+
+| View | Descrição |
+|------|-----------|
+| v_statistical_reports_full | Relatórios estatísticos com joins |
+| v_financial_reports_full | Relatórios financeiros com joins |
+| v_mission_reports_full | Relatórios de missões com joins |
+| v_volunteers_full | Voluntários com profissão, formação, religião, igreja |
+| v_mission_volunteers_full | Voluntários vinculados a missões |
+
+---
+
+## Funções SQL Disponíveis
+
+| Função | Descrição |
+|--------|-----------|
+| get_reports_summary() | Resumo de relatórios por status |
+| get_statistical_consolidation() | Consolidação de estatísticas |
+| get_mission_attendance_summary() | Atendimentos por profissão |
+| get_missions_summary() | Resumo geral de missões |
+
+---
+
+## Próximos Passos
+
+### Sprint 5 - Planejada
+1. Dashboard avançado com gráficos
+2. Notificações e alertas
+3. Exportação PDF/Excel de relatórios
+4. Histórico de alterações
+5. Sistema de aprovação de relatórios
+6. Integração com sistema principal da igreja
+
+---
+
+## Última Atualização
+**Data:** 04/12/2025
+**Status:** Sprint 4 CONCLUÍDA - 100%
